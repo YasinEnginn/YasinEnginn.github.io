@@ -25,12 +25,26 @@
     p { margin: 0 0 15px; }
     .contact { font-size: 15px; }
     .contact span { color: #aaa; margin: 0 8px; }
-    footer { margin: 65px 0 45px; color: #888; font-size: 13px; }
+    .contact a, .resources a, .more { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #94aca4; }
+    .projects, .resources { margin-top: 46px; }
+    h2 { font-weight: 400; font-size: 26px; margin: 0 0 10px; }
+    article { display: grid; grid-template-columns: 100px 1fr; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid #d4d8d1; }
+    article svg { width: 100%; fill: #f7f6f1; stroke: #42645c; stroke-width: 1.6; stroke-linejoin: round; }
+    svg .accent { fill: #42645c; }
+    svg path { fill: none; }
+    h3 { margin: 0 0 5px; font-size: 20px; font-weight: 400; line-height: 1.4; }
+    h3 span { font: 16px Arial, sans-serif; }
+    article p { margin: 0; color: #494d47; line-height: 1.6; }
+    .more { font-size: 15px; }
+    footer { border-top: 1px solid #d4d8d1; margin: 40px 0; padding-top: 16px; font-size: 15px; }
     @media (max-width: 520px) {
       .page { width: min(100% - 40px, 760px); }
       .intro { padding-top: 48px; }
       .portrait { width: 112px; height: 112px; margin: 4px 0 14px 20px; }
       h1 { font-size: 30px; }
+      article { display: block; }
+      article svg { display: none; }
+      .contact span { margin: 0 5px; }
     }
   </style>
 </head>
@@ -41,10 +55,65 @@
       <h1>Yasin Engin</h1>
       <p>I am a computer engineering student at Ondokuz Mayıs University, interested in computer networks and distributed systems.</p>
       <p>My research interests include satellite networking, delay-tolerant networking, and programmable networks. My graduation project explores contact-aware distributed AI inference over dynamic low Earth orbit satellite networks, using NetSatBench and ION-DTN/BPv7.</p>
-      <p>My practical work includes <a href="https://github.com/YasinEnginn/dtn-implementation-labs">DTN labs</a>, a <a href="https://github.com/YasinEnginn/netsatbench-lab-guide">NetSatBench lab guide</a>, and <a href="https://github.com/YasinEnginn/my-ansible-lab">network automation labs</a>.</p>
       <p class="contact"><a href="mailto:yasinenginofficial@gmail.com">Email</a><span>/</span><a href="https://github.com/YasinEnginn">GitHub</a><span>/</span><a href="https://www.linkedin.com/in/yasin-engin/">LinkedIn</a><span>/</span><a href="assets/docs/Yasin-Engin-Network-Automation-SDN-CV.pdf">CV</a></p>
     </section>
-    <footer>Yasin Engin</footer>
+    <section class="projects" id="projects">
+      <h2>Selected projects</h2>
+      <article>
+        <svg viewBox="0 0 100 72" aria-hidden="true">
+          <path d="M4 64Q50 32 96 64M8 33Q50 -12 92 33" stroke-dasharray="4 4"/>
+          <path d="M20 55L50 11L80 55"/>
+          <g transform="rotate(15 50 11)">
+            <rect x="32" y="8" width="36" height="6"/>
+            <rect class="accent" x="44" y="5" width="12" height="12"/>
+          </g>
+          <circle cx="20" cy="55" r="4"/><circle cx="80" cy="55" r="4"/>
+        </svg>
+        <div>
+          <h3><a href="https://github.com/YasinEnginn/netsatbench-lab-guide">NetSatBench Lab Guide <span aria-hidden="true">↗</span></a></h3>
+          <p>A Turkish guide to setting up a low Earth orbit satellite network emulator. It covers Docker containers, VXLAN links and troubleshooting delay and packet loss settings in Linux.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 100 72" aria-hidden="true">
+          <path d="M3 36H97M50 36L68 14H97M50 36L68 58H97M90 9L97 14L90 19M90 31L97 36L90 41M90 53L97 58L90 63"/>
+          <rect x="12" y="26" width="12" height="20"/><rect class="accent" x="35" y="26" width="16" height="20"/>
+        </svg>
+        <div>
+          <h3><a href="https://github.com/YasinEnginn/p4-switch-pipeline-lab">P4 Switch Pipeline Lab <span aria-hidden="true">↗</span></a></h3>
+          <p>Follow a packet through a programmable switch, from Ethernet parsing to forwarding. The P4 code shows where the switch checks access rules, selects a route and updates checksums.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 100 72" aria-hidden="true">
+          <path d="M24 15L12 57M24 15L50 57M24 15L88 57M76 15L12 57M76 15L50 57M76 15L88 57"/>
+          <rect class="accent" x="12" y="10" width="24" height="10"/><rect class="accent" x="64" y="10" width="24" height="10"/>
+          <rect x="2" y="52" width="20" height="10"/><rect x="40" y="52" width="20" height="10"/><rect x="78" y="52" width="20" height="10"/>
+        </svg>
+        <div>
+          <h3><a href="https://github.com/YasinEnginn/my-ansible-lab">SR Linux Network Automation <span aria-hidden="true">↗</span></a></h3>
+          <p>A spine–leaf network built in Containerlab. Ansible playbooks use YANG models to configure Nokia SR Linux devices over JSON-RPC and verify the resulting network state.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 100 72" aria-hidden="true">
+          <path d="M10 36H86M42 36L80 10H86M42 36L80 62H86"/>
+          <circle cx="10" cy="36" r="6"/><circle class="accent" cx="42" cy="36" r="8"/>
+          <circle cx="86" cy="10" r="6"/><circle cx="86" cy="36" r="6"/><circle cx="86" cy="62" r="6"/>
+        </svg>
+        <div>
+          <h3><a href="https://github.com/YasinEnginn/Tolerex">Tolerex <span aria-hidden="true">↗</span></a></h3>
+          <p>A small distributed storage service written in Go to explore message replication. A single leader receives messages over TCP and sends copies to storage nodes over mutually authenticated gRPC connections.</p>
+        </div>
+      </article>
+      <a class="more" href="https://github.com/YasinEnginn?tab=repositories">View all repositories on GitHub</a>
+    </section>
+    <section class="resources" id="resources">
+      <h2>Research tools and study notes</h2>
+      <p>For my satellite networking work, I use <a href="https://github.com/YasinEnginn/NetSatBench">NetSatBench</a> to emulate changing network topologies and <a href="https://github.com/YasinEnginn/ION-DTN">ION-DTN</a> for delay-tolerant communication. Both links point to my forks.</p>
+      <p>I also keep <a href="https://github.com/YasinEnginn/CCNA_Notes_and_Labs">CCNA</a> and <a href="https://github.com/YasinEnginn/CCNP_Notes_and_Labs">CCNP</a> lab notes and a collection of <a href="https://github.com/YasinEnginn/Go_Network_Programming">Go networking examples</a> covering sockets, concurrency and HTTP.</p>
+    </section>
+    <footer><a href="#about">Back to top ↑</a></footer>
   </main>
 </body>
 </html>
